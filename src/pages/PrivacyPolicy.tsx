@@ -4,7 +4,7 @@ const PrivacyPolicy = () => (
   <LegalPageLayout
     title="Privacy Policy"
     subtitle="How Research Ambit (IIT Delhi) collects, uses, and protects information when you use this portal."
-    lastUpdated="June 19, 2025"
+    lastUpdated="December 4, 2026"
     sections={[
       {
         title: "1. About Research Ambit",
@@ -41,13 +41,14 @@ const PrivacyPolicy = () => (
         title: "5. Cookies and Local Storage",
         paragraphs: [
           "Research Ambit may store preferences locally in your browser—for example, light/dark theme selection—using cookies or local storage. These are used solely to improve your experience on the site.",
+          "Research Ambit uses Google Tag Manager to measure which pages are opened and how visitors move through the portal. Google may set cookies and receive technical information such as browser type, page address, and an approximate location derived from the IP address. This tag does not receive your name, email address, or IIT Delhi login identifier.",
           "You can control cookies through your browser settings. Disabling cookies may affect certain convenience features but will not prevent you from browsing public content.",
         ],
       },
       {
         title: "6. Third-Party Services and Links",
         paragraphs: [
-          "The portal links to external websites, including IIT Delhi department pages, Scopus, Google Scholar, Google Maps, and social media profiles. When you leave Research Ambit, the privacy practices of those third-party sites apply.",
+          "The portal links to external websites, including IIT Delhi department pages, Scopus, Google Scholar, Google Maps, and social media profiles. When you leave Research Ambit, the privacy practices of those third-party sites apply. Usage measurement is sent to Google through Google Tag Manager, and Google’s privacy policy applies to the data that service receives.",
           "Publication metadata may originate from bibliographic providers. We display links to original sources where available so users can verify information directly.",
         ],
       },
