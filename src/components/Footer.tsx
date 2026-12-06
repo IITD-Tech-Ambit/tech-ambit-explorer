@@ -207,9 +207,14 @@ const Footer = () => {
         
         <div className="border-t border-border/30 dark:border-slate-800 mt-12 pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} <span className="text-foreground font-medium">Research Ambit</span>, IIT Delhi. All rights reserved.
-            </p>
+            <div className="text-center md:text-left">
+              <p className="text-sm text-muted-foreground">
+                © {new Date().getFullYear()} <span className="text-foreground font-medium">Research Ambit</span>, IIT Delhi. All rights reserved.
+              </p>
+              <p className="text-xs text-muted-foreground/80 mt-1">
+                Data last updated 6 Dec 2026
+              </p>
+            </div>
             <div className="flex items-center space-x-6 text-sm text-muted-foreground">
               <LegalLinks />
               <a 
