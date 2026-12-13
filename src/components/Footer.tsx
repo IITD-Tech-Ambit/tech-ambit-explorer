@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Mail, MapPin, Twitter, Linkedin, ExternalLink, Facebook } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
 import siteLogo from "@/assets/brand/iitd-logo.png";
+import { SEARCH_API_BASE_URL } from "@/lib/api/endpoints";
 import {
   BROAD_THEME_CLUSTERS,
   broadThemeClusterColor,
@@ -14,6 +15,29 @@ const Footer = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
   const [logoError, setLogoError] = useState(false);
+  const [dataUpdated, setDataUpdated] = useState("6 Dec 2026");
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${SEARCH_API_BASE_URL}/data-status`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: { updatedAt?: string } | null) => {
+        const raw = body?.updatedAt;
+        if (!raw || cancelled) return;
+        const when = new Date(raw);
+        if (Number.isNaN(when.getTime())) return;
+        setDataUpdated(new Intl.DateTimeFormat("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "Asia/Kolkata",
+        }).format(when));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const footer = footerRef.current;
@@ -212,7 +236,7 @@ const Footer = () => {
                 © {new Date().getFullYear()} <span className="text-foreground font-medium">Research Ambit</span>, IIT Delhi. All rights reserved.
               </p>
               <p className="text-xs text-muted-foreground/80 mt-1">
-                Data last updated 6 Dec 2026
+                Data last updated {dataUpdated}
               </p>
             </div>
             <div className="flex items-center space-x-6 text-sm text-muted-foreground">
